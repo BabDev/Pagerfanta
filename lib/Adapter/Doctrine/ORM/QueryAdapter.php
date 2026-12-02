@@ -45,12 +45,20 @@ class QueryAdapter implements AdapterInterface
      */
     public function getNbResults(): int
     {
+        if ($this->page instanceof WindowPage) {
+            return $this->page->getTotalCount();
+        }
+
+        // OffsetPaginator::getTotalCount() is only available as of doctrine/orm 3.8
+        if (method_exists($this->paginator, 'getTotalCount')) {
+            return $this->paginator->getTotalCount($this->query);
+        }
+
         /*
-         * A slice may not have been fetched yet, so there isn't always a window to reuse.
-         * In those cases, we probe with a minimum-sized window to get the total count,
-         * with the page later replaced by getSlice().
+         * doctrine/orm 3.7: no count-only API, so we probe with a minimum-sized window
+         * to get the total count, with the page later replaced by getSlice().
          */
-        $this->page ??= $this->paginator->paginate($this->query, new Window(0, 1));
+        $this->page = $this->paginator->paginate($this->query, new Window(0, 1));
 
         return $this->page->getTotalCount();
     }
