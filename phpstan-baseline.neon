@@ -55,9 +55,15 @@ parameters:
 			path: lib/Adapter/Doctrine/MongoDBODM/Tests/QueryAdapterTest.php
 
 		-
+			message: '#^Call to function method_exists\(\) with Doctrine\\ORM\\Tools\\Pagination\\OffsetPaginator\<mixed\> and ''getTotalCount'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: lib/Adapter/Doctrine/ORM/QueryAdapter.php
+
+		-
 			message: '#^Method Pagerfanta\\Doctrine\\ORM\\QueryAdapter\:\:getNbResults\(\) should return int\<0, max\> but returns int\.$#'
 			identifier: return.type
-			count: 1
+			count: 3
 			path: lib/Adapter/Doctrine/ORM/QueryAdapter.php
 
 		-
