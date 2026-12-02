@@ -1,8 +1,9 @@
 # Changelog
 
-## 4.12.0 (????-??-??)
+## 4.12.0 (2026-12-02)
 
 - [#68](https://github.com/BabDev/Pagerfanta/pull/68) Add support for `twig/twig` 4.x
+- [#69](https://github.com/BabDev/Pagerfanta/pull/69) Avoid probe query when counting with the ORM offset paginator
 
 ## 4.11.0 (2026-10-29)
 
