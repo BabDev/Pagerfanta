@@ -52,7 +52,7 @@ class QueryAdapter implements AdapterInterface
     public function getNbResults(): int
     {
         if ($this->paginator instanceof OffsetPaginator) {
-            if (null !== $this->page) {
+            if ($this->page instanceof WindowPage) {
                 return $this->page->getTotalCount();
             }
 
