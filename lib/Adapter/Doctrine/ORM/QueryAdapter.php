@@ -52,8 +52,22 @@ class QueryAdapter implements AdapterInterface
     public function getNbResults(): int
     {
         if ($this->paginator instanceof OffsetPaginator) {
-            // Reuse the count of an already fetched page, otherwise only run the COUNT query.
-            return $this->page?->getTotalCount() ?? $this->paginator->getTotalCount($this->query);
+            if (null !== $this->page) {
+                return $this->page->getTotalCount();
+            }
+
+            // OffsetPaginator::getTotalCount() is only available as of doctrine/orm 3.8
+            if (method_exists($this->paginator, 'getTotalCount')) {
+                return $this->paginator->getTotalCount($this->query);
+            }
+
+            /*
+             * doctrine/orm 3.7: no count-only API, so we probe with a minimum-sized window
+             * to get the total count, with the page later replaced by getSlice().
+             */
+            $this->page = $this->paginator->paginate($this->query, new Window(0, 1));
+
+            return $this->page->getTotalCount();
         }
 
         return \count($this->paginator);
