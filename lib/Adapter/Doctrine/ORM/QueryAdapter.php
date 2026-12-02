@@ -52,14 +52,8 @@ class QueryAdapter implements AdapterInterface
     public function getNbResults(): int
     {
         if ($this->paginator instanceof OffsetPaginator) {
-            /*
-             * A slice may not have been fetched yet, so there isn't always a window to reuse.
-             * In those cases, we probe with a minimum-sized window to get the total count,
-             * with the page later replaced by getSlice().
-             */
-            $this->page ??= $this->paginator->paginate($this->query, new Window(0, 1));
-
-            return $this->page->getTotalCount();
+            // Reuse the count of an already fetched page, otherwise only run the COUNT query.
+            return $this->page?->getTotalCount() ?? $this->paginator->getTotalCount($this->query);
         }
 
         return \count($this->paginator);
