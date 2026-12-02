@@ -39,7 +39,7 @@ parameters:
 		-
 			message: '#^Method Pagerfanta\\Doctrine\\ORM\\QueryAdapter\:\:getNbResults\(\) should return int\<0, max\> but returns int\.$#'
 			identifier: return.type
-			count: 3
+			count: 1
 			path: lib/Adapter/Doctrine/ORM/QueryAdapter.php
 
 		-

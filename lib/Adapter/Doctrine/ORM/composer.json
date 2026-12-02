@@ -6,7 +6,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "doctrine/orm": "^3.7",
+        "doctrine/orm": "^3.8",
         "pagerfanta/core": "^5.0"
     },
     "require-dev": {

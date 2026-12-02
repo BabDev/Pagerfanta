@@ -13,7 +13,7 @@ Pagerfanta 5.0 removes the page number based route generator, view, and template
 - Dropped support for versions of Doctrine Collections before 2.0
 - Dropped support for versions of Doctrine DBAL before 3.10
 - Dropped support for versions of Doctrine MongoDB ODM before 2.11
-- Dropped support for versions of Doctrine ORM before 3.7
+- Dropped support for versions of Doctrine ORM before 3.8
 - Dropped support for versions of Doctrine PHPCR ODM before 2.0
 - Dropped support for versions of Twig before 3.29
 - The Doctrine DBAL query adapter requires the COUNT query builder modifier now to return a `Doctrine\DBAL\Query\QueryBuilder`
